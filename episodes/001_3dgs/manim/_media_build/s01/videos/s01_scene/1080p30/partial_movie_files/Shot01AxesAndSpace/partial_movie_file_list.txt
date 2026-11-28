@@ -1,0 +1,5 @@
+# This file records the segment order used by Manim.
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s01/videos/s01_scene/1080p30/partial_movie_files/Shot01AxesAndSpace/bdd966ef2e68c6c2d95f5a4ed399f761774e21b79be4c9939b1f66f85d0d0249.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s01/videos/s01_scene/1080p30/partial_movie_files/Shot01AxesAndSpace/f1e116e818fd577bba2b5bb2ad9163db73bc7dfc22bd4b1bf5ce8a41dc4f67d6.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s01/videos/s01_scene/1080p30/partial_movie_files/Shot01AxesAndSpace/4686fb1a9123e64ed7a06f6f4ed3445e135190253cb206b5a7dfa5ecaa501d31.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s01/videos/s01_scene/1080p30/partial_movie_files/Shot01AxesAndSpace/aac88178c8f80a526edf5aca6e0a56ecf40ba3dc5242370eaa4c67dc1c89e6af.mp4'

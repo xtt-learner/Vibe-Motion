@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-video-studio"
+version = "1.0.0"
+description = "Autonomous AI Research Paper Video Production Studio orchestrated by Antigravity"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "manim>=0.18.1",
+    "pydantic>=2.7.0",
+    "PyYAML>=6.0.1",
+    "python-dotenv>=1.0.1",
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "Pillow>=10.3.0",
+    "requests>=2.31.0",
+    "rich>=13.7.0",
+    "pywin32>=306; platform_system == 'Windows'",
+    "edge-tts>=6.1.12",
+]
+
+[project.scripts]
+pvs = "studio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["studio*"]

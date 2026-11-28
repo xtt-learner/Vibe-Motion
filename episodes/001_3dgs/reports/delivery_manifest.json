@@ -1,0 +1,13 @@
+{
+  "episode_id": "001_3dgs",
+  "delivered_at": "2026-11-28T10:15:43.053707+00:00",
+  "final_video": "E:\\vibe-motion\\episodes\\001_3dgs\\output\\001_3dgs_final.mp4",
+  "artifacts": {
+    "episode_config": "E:\\vibe-motion\\episodes\\001_3dgs\\episode_config.yaml",
+    "research_report": "E:\\vibe-motion\\episodes\\001_3dgs\\research_report.md",
+    "narration": "E:\\vibe-motion\\episodes\\001_3dgs\\narration.md",
+    "storyboard": "E:\\vibe-motion\\episodes\\001_3dgs\\storyboard.yaml",
+    "production_log": "E:\\vibe-motion\\episodes\\001_3dgs\\production_log.md",
+    "quality_report": "E:\\vibe-motion\\episodes\\001_3dgs\\quality_report.md"
+  }
+}

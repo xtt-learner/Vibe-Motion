@@ -1,0 +1,92 @@
+episode_id: "001_3dgs"
+title: "3D Gaussian Splatting: Reconstructing 3D Worlds with Glowing Ellipsoids"
+subtitle: "三维高斯泼溅 · Kerbl et al., SIGGRAPH 2023"
+fps: 30
+width: 1920
+height: 1080
+intro:
+  enabled: true
+  duration_sec: 1.4
+  badge: "PAPER VIDEO STUDIO · 论文可视化"
+  headline: "3D Gaussian Splatting"
+  subheadline: "From 3D Ellipsoids to Real-Time Scenes · 从高斯椭球到实时三维场景"
+outro:
+  enabled: true
+  duration_sec: 1.5
+  takeaway: "Position μ · Scale S · Rotation R · Opacity α — Real-Time 3D Radiance Fields (实时三维辐射场重建)"
+  citation: "Kerbl et al., 3D Gaussian Splatting for Real-Time Radiance Field Rendering, SIGGRAPH 2023"
+shots:
+  - shot_id: "s01"
+    chapter: "01 3D Coordinates · 三维坐标"
+    engine: "manim"
+    scene_name: "Shot01AxesAndSpace"
+    script_path: "manim/s01_scene.py"
+    duration_sec: 4.5
+    narration: "First, we set up a 3D coordinate system in space."
+    narration_zh: "首先，我们在空间中建立一个三维坐标系。"
+    claim_ids: ["C02"]
+    visual_goal: "Establish 3D XYZ coordinate axes on deep cosmos #0B0F19 background with spatial vector mu in R^3."
+    camera: "ThreeDScene phi=66 deg, theta=-48 deg with smooth ambient rotation"
+    formula_latex: "\\mathbf{x}, \\boldsymbol{\\mu} \\in \\mathbb{R}^3"
+    callout_label: "World Space ℝ³ · 世界坐标"
+    sfx_cue: "whoosh_soft"
+
+  - shot_id: "s02"
+    chapter: "02 3D Gaussian · 高斯椭球"
+    engine: "blender"
+    scene_name: ""
+    script_path: "blender/s02_blender.py"
+    duration_sec: 4.3
+    narration: "At the origin, a soft glowing 3D Gaussian ellipsoid appears."
+    narration_zh: "在原点处，浮现出一个柔和发光的三维高斯椭球。"
+    claim_ids: ["C02"]
+    visual_goal: "Materialize a soft volumetric 3D Gaussian ellipsoid with concentric radial falloff inside 3D axes."
+    camera: "3D orbital camera around origin (lens 42mm)"
+    formula_latex: "G(\\mathbf{x}) = \\exp(-\\frac{1}{2}(\\mathbf{x}-\\boldsymbol{\\mu})^T\\boldsymbol{\\Sigma}^{-1}(\\mathbf{x}-\\boldsymbol{\\mu}))"
+    callout_label: "3D Gaussian Kernel G(x)"
+    sfx_cue: "pop_spawn"
+
+  - shot_id: "s03"
+    chapter: "03 Parameters · 核心参数"
+    engine: "manim"
+    scene_name: "Shot03GaussianParameters"
+    script_path: "manim/s03_scene.py"
+    duration_sec: 4.9
+    narration: "We control its position, 3D scale, rotation, and opacity."
+    narration_zh: "我们可以调节它的位置、三轴尺度、旋转姿态与透明度。"
+    claim_ids: ["C02", "C03", "C04"]
+    visual_goal: "Demonstrate position shift mu, anisotropic scaling S, 3D rotation R, and opacity alpha synced with Sigma = R S S^T R^T."
+    camera: "ThreeDScene ambient orbit with fixed-in-frame formula and bilingual parameter HUD"
+    formula_latex: "\\boldsymbol{\\Sigma} = \\mathbf{R}\\mathbf{S}\\mathbf{S}^T\\mathbf{R}^T"
+    callout_label: "Covariance Σ = RSSᵀRᵀ"
+    sfx_cue: "chime_focus"
+
+  - shot_id: "s04"
+    chapter: "04 Replication · 多高斯复制"
+    engine: "blender"
+    scene_name: ""
+    script_path: "blender/s04_blender.py"
+    duration_sec: 4.5
+    narration: "Next, hundreds of shaped Gaussians replicate across space."
+    narration_zh: "接着，成百上千个不同形态的高斯在空间中复制展开。"
+    claim_ids: ["C06"]
+    visual_goal: "Clone and distribute 64 multi-scale, multi-color anisotropic 3D Gaussians across 3D space."
+    camera: "Wide 3D orbital sweep (lens 38mm)"
+    formula_latex: ""
+    callout_label: "Adaptive Density · 自适应克隆"
+    sfx_cue: "whoosh_soft"
+
+  - shot_id: "s05"
+    chapter: "05 3D Scene · 三维场景重建"
+    engine: "blender"
+    scene_name: ""
+    script_path: "blender/s05_blender.py"
+    duration_sec: 4.6
+    narration: "Together, they reconstruct a continuous three-dimensional scene."
+    narration_zh: "它们共同拼绘出立体而连续的三维场景。"
+    claim_ids: ["C06", "C07", "C08"]
+    visual_goal: "Converge 160+ oriented 3D Gaussians into a stepped plinth, classical arch, and hovering golden sculpture with orbital camera."
+    camera: "Cinematic 3D arc around reconstructed 3D Gaussian scene (lens 40mm)"
+    formula_latex: ""
+    callout_label: "Real-Time 3D Scene · 实时重建"
+    sfx_cue: "pulse_complete"

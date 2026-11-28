@@ -1,0 +1,22 @@
+# Environment & Secrets (NEVER commit keys)
+.env
+.env.local
+
+# Python isolated environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Remotion dependencies & staged public renders
+remotion/node_modules/
+remotion/.remotion/
+remotion/.tmp/
+remotion/dist/
+remotion/public/episodes/
+
+# Manim & Blender temporary caches
+media/
+*.blend1
+*.log.tmp

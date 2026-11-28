@@ -1,0 +1,7 @@
+# This file records the segment order used by Manim.
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s03/videos/s03_scene/1080p30/partial_movie_files/Shot03GaussianParameters/f80800ca3c777ced5dd7dc4dcaa273cc4b8d5593c6a7a231a796dbefbc8c3fd3.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s03/videos/s03_scene/1080p30/partial_movie_files/Shot03GaussianParameters/8fe2c61f11190cc715a348c965d627db86d702394b92a5b34be339da5d5ce05b.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s03/videos/s03_scene/1080p30/partial_movie_files/Shot03GaussianParameters/0c68a9b17c61d6197fb24a56fb493bd3bab96273a50d899e8afada5f0720ac35.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s03/videos/s03_scene/1080p30/partial_movie_files/Shot03GaussianParameters/037391802267bec6b91139f91bbc1af49cfc476ababfca073c6e844f2e97d6e7.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s03/videos/s03_scene/1080p30/partial_movie_files/Shot03GaussianParameters/52decc6236643b9e5ee2b0527a09b9456c976092f08bf752c25e7d3bc012c2d8.mp4'
+file 'file:E:/vibe-motion/episodes/001_3dgs/manim/_media_build/s03/videos/s03_scene/1080p30/partial_movie_files/Shot03GaussianParameters/db69ae9098dc7beb62fd56849a2a6da5935291c05a1d79633e75036cbdaa8fc9.mp4'

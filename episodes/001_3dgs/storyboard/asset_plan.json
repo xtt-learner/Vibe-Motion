@@ -1,0 +1,95 @@
+{
+  "episode_id": "001_3dgs",
+  "mode": "short_test",
+  "target_duration_window_sec": [
+    20.0,
+    30.0
+  ],
+  "planned_total_duration_sec": 26.6,
+  "manim_shots": [
+    "s01",
+    "s03"
+  ],
+  "blender_shots": [
+    "s02",
+    "s04",
+    "s05"
+  ],
+  "unverified_guard_count": 2,
+  "shots": [
+    {
+      "shot_id": "s01",
+      "chapter": "01 3D Coordinates · 三维坐标",
+      "engine": "manim",
+      "scene_name": "Shot01AxesAndSpace",
+      "planned_duration_sec": 4.5,
+      "script_path": "E:\\vibe-motion\\episodes\\001_3dgs\\manim\\s01_scene.py",
+      "render_output": "E:\\vibe-motion\\episodes\\001_3dgs\\manim\\renders\\s01.mp4",
+      "tts_output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s01.wav",
+      "sfx_cue": "whoosh_soft",
+      "claim_ids": [
+        "C02"
+      ]
+    },
+    {
+      "shot_id": "s02",
+      "chapter": "02 3D Gaussian · 高斯椭球",
+      "engine": "blender",
+      "scene_name": "",
+      "planned_duration_sec": 4.3,
+      "script_path": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\s02_blender.py",
+      "render_output": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\renders\\s02.mp4",
+      "tts_output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s02.wav",
+      "sfx_cue": "pop_spawn",
+      "claim_ids": [
+        "C02"
+      ]
+    },
+    {
+      "shot_id": "s03",
+      "chapter": "03 Parameters · 核心参数",
+      "engine": "manim",
+      "scene_name": "Shot03GaussianParameters",
+      "planned_duration_sec": 4.9,
+      "script_path": "E:\\vibe-motion\\episodes\\001_3dgs\\manim\\s03_scene.py",
+      "render_output": "E:\\vibe-motion\\episodes\\001_3dgs\\manim\\renders\\s03.mp4",
+      "tts_output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s03.wav",
+      "sfx_cue": "chime_focus",
+      "claim_ids": [
+        "C02",
+        "C03",
+        "C04"
+      ]
+    },
+    {
+      "shot_id": "s04",
+      "chapter": "04 Replication · 多高斯复制",
+      "engine": "blender",
+      "scene_name": "",
+      "planned_duration_sec": 4.5,
+      "script_path": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\s04_blender.py",
+      "render_output": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\renders\\s04.mp4",
+      "tts_output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s04.wav",
+      "sfx_cue": "whoosh_soft",
+      "claim_ids": [
+        "C06"
+      ]
+    },
+    {
+      "shot_id": "s05",
+      "chapter": "05 3D Scene · 三维场景重建",
+      "engine": "blender",
+      "scene_name": "",
+      "planned_duration_sec": 4.6,
+      "script_path": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\s05_blender.py",
+      "render_output": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\renders\\s05.mp4",
+      "tts_output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s05.wav",
+      "sfx_cue": "pulse_complete",
+      "claim_ids": [
+        "C06",
+        "C07",
+        "C08"
+      ]
+    }
+  ]
+}

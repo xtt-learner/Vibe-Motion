@@ -1,0 +1,11 @@
+{
+  "episode_id": "001_3dgs",
+  "passed": true,
+  "verified_claims_count": 8,
+  "unverified_items_count": 2,
+  "unverified_items": [
+    "[UNVERIFIED] Exact single fixed Gaussian count across all benchmark scenes (Table 1 reports aggregate memory of 411-734 MB for 30K models rather than a single constant primitive count across every scene).",
+    "[UNVERIFIED] Frame-rate benchmarks on consumer mid-range or laptop GPUs (all official Table 1 FPS numbers were measured on an NVIDIA RTX A6000 GPU)."
+  ],
+  "issues": []
+}

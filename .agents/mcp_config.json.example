@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "paper-video-studio": {
+      "command": "E:\\vibe-motion\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "studio.mcp_server"],
+      "cwd": "E:\\vibe-motion"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "provider": "windows_sapi",
+  "spent_usd": 0.0,
+  "shots": [
+    {
+      "shot_id": "s01",
+      "skipped": false,
+      "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+      "modality": "tts",
+      "is_paid_external_api": false,
+      "is_local_or_test_asset": true,
+      "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+      "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s01.wav",
+      "duration_sec": 4.58,
+      "sample_rate": 48000,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "shot_id": "s02",
+      "skipped": false,
+      "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+      "modality": "tts",
+      "is_paid_external_api": false,
+      "is_local_or_test_asset": true,
+      "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+      "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s02.wav",
+      "duration_sec": 5.048,
+      "sample_rate": 48000,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "shot_id": "s03",
+      "skipped": false,
+      "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+      "modality": "tts",
+      "is_paid_external_api": false,
+      "is_local_or_test_asset": true,
+      "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+      "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s03.wav",
+      "duration_sec": 5.081,
+      "sample_rate": 48000,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "shot_id": "s04",
+      "skipped": false,
+      "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+      "modality": "tts",
+      "is_paid_external_api": false,
+      "is_local_or_test_asset": true,
+      "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+      "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s04.wav",
+      "duration_sec": 5.001,
+      "sample_rate": 48000,
+      "estimated_cost_usd": 0.0
+    },
+    {
+      "shot_id": "s05",
+      "skipped": false,
+      "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+      "modality": "tts",
+      "is_paid_external_api": false,
+      "is_local_or_test_asset": true,
+      "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+      "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s05.wav",
+      "duration_sec": 4.627,
+      "sample_rate": 48000,
+      "estimated_cost_usd": 0.0
+    }
+  ]
+}

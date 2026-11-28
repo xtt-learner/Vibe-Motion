@@ -1,0 +1,24 @@
+1
+00:00:01,500 --> 00:00:06,167
+First, we set up a 3D coordinate system in space.
+首先，我们在空间中建立一个三维坐标系。
+
+2
+00:00:06,300 --> 00:00:11,433
+At the origin, a soft glowing 3D Gaussian ellipsoid appears.
+在原点处，浮现出一个柔和发光的三维高斯椭球。
+
+3
+00:00:11,567 --> 00:00:16,733
+We control its position, 3D scale, rotation, and opacity.
+我们可以调节它的位置、三轴尺度、旋转姿态与透明度。
+
+4
+00:00:16,867 --> 00:00:21,967
+Next, hundreds of shaped Gaussians replicate across space.
+接着，成百上千个不同形态的高斯在空间中复制展开。
+
+5
+00:00:22,100 --> 00:00:26,833
+Together, they reconstruct a continuous three-dimensional scene.
+它们共同拼绘出立体而连续的三维场景。

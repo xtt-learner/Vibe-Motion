@@ -1,0 +1,73 @@
+# Production Log — `001_3dgs`
+
+- **Paper**: 3D Gaussian Splatting for Real-Time Radiance Field Rendering (Kerbl et al., SIGGRAPH 2023)
+- **Mode**: `short_test` (Target: `20.0–30.0s`, `1920x1080 @ 30fps`)
+- **Paid API Gate**: `ALLOW_PAID_APIS=false` (Local/offline & CC0 studio providers enabled)
+
+## Stage Execution Timeline
+
+- `[2026-11-28 09:27:00 UTC]` **INIT**: Initialized isolated workspace at `e:\vibe-motion\episodes\001_3dgs` (mode=short_test, 20.0-30.0s).
+- `[2026-11-28 09:43:14 UTC]` **Stage 01 (Paper Research)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:43:14 UTC]` **Stage 01 (Paper Research)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:43:14 UTC]` **Stage 02 (Scientific Fact Checking)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:43:14 UTC]` **Stage 02 (Scientific Fact Checking)**: Status -> **FAILED** | `{"error": "[Errno 2] No such file or directory: 'E:\\\\vibe-motion\\\\episodes\\\\001_3dgs\\\\reports\\\\factcheck_report.json'"}`
+- `[2026-11-28 09:44:49 UTC]` **Stage 01 (Paper Research)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:44:49 UTC]` **Stage 01 (Paper Research)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:44:49 UTC]` **Stage 02 (Scientific Fact Checking)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:44:49 UTC]` **Stage 02 (Scientific Fact Checking)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:44:49 UTC]` **Stage 03 (Story & Script Generation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:44:49 UTC]` **Stage 03 (Story & Script Generation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:44:49 UTC]` **Stage 04 (Storyboard Design)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:44:49 UTC]` **Stage 04 (Storyboard Design)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:44:49 UTC]` **Stage 05 (Visual Asset Planning)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:44:49 UTC]` **Stage 05 (Visual Asset Planning)**: Status -> **FAILED** | `{"error": "1 validation error for EpisodeConfig\nvideo.aspect_ratio\n  Input should be a valid string [type=string_type, input_value=969, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type"}`
+- `[2026-11-28 09:45:24 UTC]` **Stage 01 (Paper Research)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:45:24 UTC]` **Stage 01 (Paper Research)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:45:24 UTC]` **Stage 02 (Scientific Fact Checking)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:45:24 UTC]` **Stage 02 (Scientific Fact Checking)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:45:24 UTC]` **Stage 03 (Story & Script Generation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:45:24 UTC]` **Stage 03 (Story & Script Generation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:45:24 UTC]` **Stage 04 (Storyboard Design)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:45:24 UTC]` **Stage 04 (Storyboard Design)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:45:24 UTC]` **Stage 05 (Visual Asset Planning)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:45:25 UTC]` **Stage 05 (Visual Asset Planning)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:45:25 UTC]` **Stage 06 (Manim Animation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:47:41 UTC]` **Stage 06 (Manim Animation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:47:42 UTC]` **Stage 08 (Voice Generation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:47:42 UTC]` **Stage 08 (Voice Generation)**: Status -> **FAILED** | `{"error": "(-2147352567, '发生意外。', (0, None, None, None, 0, -2147200967), None)"}`
+- `[2026-11-28 09:48:46 UTC]` **Stage 07 (Blender Animation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:52:12 UTC]` **Stage 07 (Blender Animation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:52:13 UTC]` **Stage 08 (Voice Generation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:52:13 UTC]` **Stage 08 (Voice Generation)**: Status -> **FAILED** | `{"error": "'StudioConfig' object has no attribute 'tts_voice_zh'"}`
+- `[2026-11-28 09:54:24 UTC]` **Stage 03 (Story & Script Generation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:54:24 UTC]` **Stage 03 (Story & Script Generation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:54:24 UTC]` **Stage 04 (Storyboard Design)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:54:24 UTC]` **Stage 04 (Storyboard Design)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:54:24 UTC]` **Stage 05 (Visual Asset Planning)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:54:24 UTC]` **Stage 05 (Visual Asset Planning)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:54:24 UTC]` **Stage 06 (Manim Animation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:55:40 UTC]` **Stage 06 (Manim Animation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:56:26 UTC]` **Stage 07 (Blender Animation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:56:27 UTC]` **Stage 07 (Blender Animation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:57:14 UTC]` **Stage 08 (Voice Generation)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:57:14 UTC]` **Stage 08 (Voice Generation)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:58:16 UTC]` **Stage 09 (Background Music & SFX)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:58:18 UTC]` **Stage 09 (Background Music & SFX)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 09:58:19 UTC]` **Stage 10 (Remotion Editing)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 09:58:24 UTC]` **Stage 10 (Remotion Editing)**: Status -> **FAILED** | `{"error": "Remotion render failed (code 1). See E:\\vibe-motion\\episodes\\001_3dgs\\reports\\remotion_render_error.log"}`
+- `[2026-11-28 10:00:53 UTC]` **Stage 10 (Remotion Editing)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:00:59 UTC]` **Stage 10 (Remotion Editing)**: Status -> **FAILED** | `{"error": "Remotion render failed (code 1). See E:\\vibe-motion\\episodes\\001_3dgs\\reports\\remotion_render_error.log"}`
+- `[2026-11-28 10:02:10 UTC]` **Stage 10 (Remotion Editing)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:03:12 UTC]` **Stage 10 (Remotion Editing)**: Status -> **FAILED** | `{"error": "Remotion render failed (code 1). See E:\\vibe-motion\\episodes\\001_3dgs\\reports\\remotion_render_error.log"}`
+- `[2026-11-28 10:05:03 UTC]` **Stage 10 (Remotion Editing)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:06:48 UTC]` **Stage 10 (Remotion Editing)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 10:07:30 UTC]` **Stage 11 (FFmpeg Rendering)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:10:42 UTC]` **Stage 11 (FFmpeg Rendering)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:13:09 UTC]` **Stage 11 (FFmpeg Rendering)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:13:11 UTC]` **Stage 11 (FFmpeg Rendering)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 10:13:11 UTC]` **Stage 12 (Independent Quality Review)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:13:14 UTC]` **Stage 12 (Independent Quality Review)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 10:15:43 UTC]` **Stage 13 (Automatic Fix & Re-render)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:15:43 UTC]` **Stage 13 (Automatic Fix & Re-render)**: Status -> **COMPLETED** | `{"summary": "ok"}`
+- `[2026-11-28 10:15:43 UTC]` **Stage 14 (Final Delivery)**: Status -> **IN_PROGRESS**
+- `[2026-11-28 10:15:43 UTC]` **Stage 14 (Final Delivery)**: Status -> **COMPLETED** | `{"summary": "ok"}`

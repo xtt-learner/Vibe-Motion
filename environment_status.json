@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-11-28T09:57:13.318403+00:00",
+  "workspace_root": "E:\\vibe-motion",
+  "budget_guard": {
+    "allow_paid_apis": false,
+    "max_episode_budget_usd": 0.0,
+    "tts_provider": "windows_sapi",
+    "music_provider": "local_library",
+    "sfx_provider": "local_library"
+  },
+  "tools": {
+    "python_venv": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "Python 3.11.2 (E:\\vibe-motion\\.venv\\Scripts\\python.exe)",
+      "executable": "E:\\vibe-motion\\.venv\\Scripts\\python.exe"
+    },
+    "manim": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "Manim Community v0.22.1",
+      "executable": "E:\\vibe-motion\\.venv\\Scripts\\python.exe"
+    },
+    "blender": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)",
+      "executable": "E:\\Blender\\blender.exe"
+    },
+    "ffmpeg": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "ffmpeg version 4.3.1 Copyright (c) 2000-2020 the FFmpeg developers",
+      "executable": "F:\\anaconda\\Library\\bin\\ffmpeg.exe"
+    },
+    "ffprobe": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "ffprobe version 4.3.1 Copyright (c) 2007-2020 the FFmpeg developers",
+      "executable": "F:\\anaconda\\Library\\bin\\ffprobe.exe"
+    },
+    "pdflatex": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "pdfTeX 3.141592653-2.6-1.40.27 (TeX Live 2025)",
+      "executable": "pdflatex"
+    },
+    "dvisvgm": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "dvisvgm 3.4.3",
+      "executable": "dvisvgm"
+    },
+    "node": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "v24.16.0",
+      "executable": "C:\\Users\\xtt\\AppData\\Local\\Programs\\nodejs-portable\\node-v24.16.0-win-x64\\node.exe"
+    },
+    "remotion": {
+      "ok": false,
+      "returncode": 1,
+      "summary": "Node.JS = v24.16.0, OS = win32",
+      "executable": "C:\\Users\\xtt\\AppData\\Local\\Programs\\nodejs-portable\\node-v24.16.0-win-x64\\node.exe"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+episode_id: 001_3dgs
+paper:
+  title: 3D Gaussian Splatting for Real-Time Radiance Field Rendering
+  query_or_url: https://arxiv.org/abs/2308.04079
+  arxiv_id: '2308.04079'
+  authors:
+    - Bernhard Kerbl
+    - Georgios Kopanas
+    - Thomas Leimkühler
+    - George Drettakis
+  venue: ACM Transactions on Graphics (SIGGRAPH 2023)
+  year: 2023
+  project_url: https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/
+  code_url: https://github.com/graphdeco-inria/gaussian-splatting
+video:
+  language: en-US
+  subtitle_mode: bilingual_en_zh
+  min_duration_sec: 20.0
+  max_duration_sec: 30.0
+  width: 1920
+  height: 1080
+  fps: 30
+  aspect_ratio: '16:9'
+  mode: short_test
+user_requirements: >-
+  端到端测试短片（20–30 秒）：1. 展示三维坐标系；2. 出现一个三维 Gaussian Ellipsoid；
+  3. 演示其位置、尺度、旋转和透明度；4. 复制多个高斯；5. 形成一个简单的三维场景。
+  联合使用 Manim、Blender、Remotion 与 FFmpeg，包含中文旁白与背景音乐，不调用付费 API。
+created_at: '2026-11-28T09:27:00+00:00'

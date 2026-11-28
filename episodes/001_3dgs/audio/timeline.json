@@ -1,0 +1,160 @@
+{
+  "episode_id": "001_3dgs",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "intro_frames": 42,
+  "outro_frames": 45,
+  "total_frames": 850,
+  "total_duration_sec": 28.333,
+  "bgm_wav": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\bgm.wav",
+  "shots": [
+    {
+      "shot_id": "s01",
+      "chapter": "01 3D Coordinates · 三维坐标",
+      "engine": "manim",
+      "start_frame": 42,
+      "duration_in_frames": 144,
+      "start_sec": 1.4,
+      "duration_sec": 4.8,
+      "tts_wav": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s01.wav",
+      "tts_duration_sec": 4.58,
+      "voice_offset_sec": 1.5,
+      "narration": "First, we set up a 3D coordinate system in space.",
+      "narration_zh": "首先，我们在空间中建立一个三维坐标系。",
+      "callout_label": "World Space ℝ³ · 世界坐标",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 143,
+          "text": "First, we set up a 3D coordinate system in space.",
+          "textZh": "首先，我们在空间中建立一个三维坐标系。"
+        }
+      ]
+    },
+    {
+      "shot_id": "s02",
+      "chapter": "02 3D Gaussian · 高斯椭球",
+      "engine": "blender",
+      "start_frame": 186,
+      "duration_in_frames": 158,
+      "start_sec": 6.2,
+      "duration_sec": 5.267,
+      "tts_wav": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s02.wav",
+      "tts_duration_sec": 5.048,
+      "voice_offset_sec": 6.3,
+      "narration": "At the origin, a soft glowing 3D Gaussian ellipsoid appears.",
+      "narration_zh": "在原点处，浮现出一个柔和发光的三维高斯椭球。",
+      "callout_label": "3D Gaussian Kernel G(x)",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 157,
+          "text": "At the origin, a soft glowing 3D Gaussian ellipsoid appears.",
+          "textZh": "在原点处，浮现出一个柔和发光的三维高斯椭球。"
+        }
+      ]
+    },
+    {
+      "shot_id": "s03",
+      "chapter": "03 Parameters · 核心参数",
+      "engine": "manim",
+      "start_frame": 344,
+      "duration_in_frames": 159,
+      "start_sec": 11.467,
+      "duration_sec": 5.3,
+      "tts_wav": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s03.wav",
+      "tts_duration_sec": 5.081,
+      "voice_offset_sec": 11.567,
+      "narration": "We control its position, 3D scale, rotation, and opacity.",
+      "narration_zh": "我们可以调节它的位置、三轴尺度、旋转姿态与透明度。",
+      "callout_label": "Covariance Σ = RSSᵀRᵀ",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 158,
+          "text": "We control its position, 3D scale, rotation, and opacity.",
+          "textZh": "我们可以调节它的位置、三轴尺度、旋转姿态与透明度。"
+        }
+      ]
+    },
+    {
+      "shot_id": "s04",
+      "chapter": "04 Replication · 多高斯复制",
+      "engine": "blender",
+      "start_frame": 503,
+      "duration_in_frames": 157,
+      "start_sec": 16.767,
+      "duration_sec": 5.233,
+      "tts_wav": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s04.wav",
+      "tts_duration_sec": 5.001,
+      "voice_offset_sec": 16.867,
+      "narration": "Next, hundreds of shaped Gaussians replicate across space.",
+      "narration_zh": "接着，成百上千个不同形态的高斯在空间中复制展开。",
+      "callout_label": "Adaptive Density · 自适应克隆",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 156,
+          "text": "Next, hundreds of shaped Gaussians replicate across space.",
+          "textZh": "接着，成百上千个不同形态的高斯在空间中复制展开。"
+        }
+      ]
+    },
+    {
+      "shot_id": "s05",
+      "chapter": "05 3D Scene · 三维场景重建",
+      "engine": "blender",
+      "start_frame": 660,
+      "duration_in_frames": 145,
+      "start_sec": 22.0,
+      "duration_sec": 4.833,
+      "tts_wav": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s05.wav",
+      "tts_duration_sec": 4.627,
+      "voice_offset_sec": 22.1,
+      "narration": "Together, they reconstruct a continuous three-dimensional scene.",
+      "narration_zh": "它们共同拼绘出立体而连续的三维场景。",
+      "callout_label": "Real-Time 3D Scene · 实时重建",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 145,
+          "text": "Together, they reconstruct a continuous three-dimensional scene.",
+          "textZh": "它们共同拼绘出立体而连续的三维场景。"
+        }
+      ]
+    }
+  ],
+  "sfx_events": [
+    {
+      "shot_id": "s01",
+      "cue_name": "whoosh_soft",
+      "wav_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\sfx\\whoosh_soft.wav",
+      "start_sec": 1.4
+    },
+    {
+      "shot_id": "s02",
+      "cue_name": "pop_spawn",
+      "wav_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\sfx\\pop_spawn.wav",
+      "start_sec": 6.2
+    },
+    {
+      "shot_id": "s03",
+      "cue_name": "chime_focus",
+      "wav_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\sfx\\chime_focus.wav",
+      "start_sec": 11.467
+    },
+    {
+      "shot_id": "s04",
+      "cue_name": "whoosh_soft",
+      "wav_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\sfx\\whoosh_soft.wav",
+      "start_sec": 16.767
+    },
+    {
+      "shot_id": "s05",
+      "cue_name": "pulse_complete",
+      "wav_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\sfx\\pulse_complete.wav",
+      "start_sec": 22.0
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "episode_id": "001_3dgs",
+  "created_at": "2026-11-28T09:27:00+00:00",
+  "stages": {
+    "1": {
+      "name": "Paper Research",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:45:24.910655+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "2": {
+      "name": "Scientific Fact Checking",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:45:24.941240+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "3": {
+      "name": "Story & Script Generation",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:54:24.746384+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "4": {
+      "name": "Storyboard Design",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:54:24.775527+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "5": {
+      "name": "Visual Asset Planning",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:54:24.823755+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "6": {
+      "name": "Manim Animation",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:55:40.750083+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "7": {
+      "name": "Blender Animation",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:56:27.056709+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "8": {
+      "name": "Voice Generation",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:57:14.863590+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "9": {
+      "name": "Background Music & SFX",
+      "status": "completed",
+      "updated_at": "2026-11-28T09:58:18.151384+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "10": {
+      "name": "Remotion Editing",
+      "status": "completed",
+      "updated_at": "2026-11-28T10:06:48.869998+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "11": {
+      "name": "FFmpeg Rendering",
+      "status": "completed",
+      "updated_at": "2026-11-28T10:13:11.172848+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "12": {
+      "name": "Independent Quality Review",
+      "status": "completed",
+      "updated_at": "2026-11-28T10:13:14.027491+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "13": {
+      "name": "Automatic Fix & Re-render",
+      "status": "completed",
+      "updated_at": "2026-11-28T10:15:43.032140+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    },
+    "14": {
+      "name": "Final Delivery",
+      "status": "completed",
+      "updated_at": "2026-11-28T10:15:43.072738+00:00",
+      "details": {
+        "summary": "ok"
+      }
+    }
+  },
+  "shots": {
+    "s01": {
+      "manim": {
+        "source_hash": "9d3385bf3d365a0b04e71241bb4e1c75b9bf508baa6c061751278b257662c2e2",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\manim\\renders\\s01.mp4",
+        "updated_at": "2026-11-28T09:46:38.417744+00:00",
+        "meta": {
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration_sec": 4.9
+        }
+      },
+      "tts": {
+        "source_hash": "56a232f6e5e6e8ce69c4473b73c413a74a4db9194d08cf493477d8bd80a8247c",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s01.wav",
+        "updated_at": "2026-11-28T09:57:14.340222+00:00",
+        "meta": {
+          "shot_id": "s01",
+          "skipped": false,
+          "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+          "modality": "tts",
+          "is_paid_external_api": false,
+          "is_local_or_test_asset": true,
+          "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+          "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s01.wav",
+          "duration_sec": 4.58,
+          "sample_rate": 48000,
+          "estimated_cost_usd": 0.0
+        }
+      }
+    },
+    "s03": {
+      "manim": {
+        "source_hash": "303ef5d97957d7c827716239540877b058eefe374373da7e52fa33491c7cdca1",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\manim\\renders\\s03.mp4",
+        "updated_at": "2026-11-28T09:55:40.725995+00:00",
+        "meta": {
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration_sec": 5.434
+        }
+      },
+      "tts": {
+        "source_hash": "0ce23e37e989992022d963cbf9e78d4a52281a966599bbd5ef1566b5e7458129",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s03.wav",
+        "updated_at": "2026-11-28T09:57:14.595042+00:00",
+        "meta": {
+          "shot_id": "s03",
+          "skipped": false,
+          "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+          "modality": "tts",
+          "is_paid_external_api": false,
+          "is_local_or_test_asset": true,
+          "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+          "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s03.wav",
+          "duration_sec": 5.081,
+          "sample_rate": 48000,
+          "estimated_cost_usd": 0.0
+        }
+      }
+    },
+    "s02": {
+      "blender": {
+        "source_hash": "37ab971f57dc0ed5b94cfb7ee3416afbe1cea0912279ed3dcb26d876f4f037cb",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\renders\\s02.mp4",
+        "updated_at": "2026-11-28T09:50:04.669852+00:00",
+        "meta": {
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration_sec": 4.3
+        }
+      },
+      "tts": {
+        "source_hash": "1486dff469f7291cb096030945cc7eb401d4a22aa5269fed03aa2e6b657de42f",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s02.wav",
+        "updated_at": "2026-11-28T09:57:14.472145+00:00",
+        "meta": {
+          "shot_id": "s02",
+          "skipped": false,
+          "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+          "modality": "tts",
+          "is_paid_external_api": false,
+          "is_local_or_test_asset": true,
+          "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+          "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s02.wav",
+          "duration_sec": 5.048,
+          "sample_rate": 48000,
+          "estimated_cost_usd": 0.0
+        }
+      }
+    },
+    "s04": {
+      "blender": {
+        "source_hash": "852af743fac844641b2a0b1ea05ac5b3fe4d143800ac300ba8c365f7e8824008",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\renders\\s04.mp4",
+        "updated_at": "2026-11-28T09:51:13.558836+00:00",
+        "meta": {
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration_sec": 4.5
+        }
+      },
+      "tts": {
+        "source_hash": "32f416bd1ffa8ff30a18e866c40023b5458cd7e6005dc8dd245c2e75a6ac517a",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s04.wav",
+        "updated_at": "2026-11-28T09:57:14.716734+00:00",
+        "meta": {
+          "shot_id": "s04",
+          "skipped": false,
+          "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+          "modality": "tts",
+          "is_paid_external_api": false,
+          "is_local_or_test_asset": true,
+          "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+          "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s04.wav",
+          "duration_sec": 5.001,
+          "sample_rate": 48000,
+          "estimated_cost_usd": 0.0
+        }
+      }
+    },
+    "s05": {
+      "blender": {
+        "source_hash": "cfd9e6b1592af4705ee1bdf1aa3e5c6dd8eac7e527a8487b509661365fa3063f",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\blender\\renders\\s05.mp4",
+        "updated_at": "2026-11-28T09:52:12.773910+00:00",
+        "meta": {
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration_sec": 4.6
+        }
+      },
+      "tts": {
+        "source_hash": "95ec2946b99854ad5fb6b5240946e547ffd118735997298050750e7ebcead7b2",
+        "output": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s05.wav",
+        "updated_at": "2026-11-28T09:57:14.847380+00:00",
+        "meta": {
+          "shot_id": "s05",
+          "skipped": false,
+          "provider_name": "windows_sapi (Microsoft Zira Desktop - English (United States))",
+          "modality": "tts",
+          "is_paid_external_api": false,
+          "is_local_or_test_asset": true,
+          "license_note": "Local offline Windows SAPI5 English speech synthesis (no external API used).",
+          "output_path": "E:\\vibe-motion\\episodes\\001_3dgs\\audio\\tts\\s05.wav",
+          "duration_sec": 4.627,
+          "sample_rate": 48000,
+          "estimated_cost_usd": 0.0
+        }
+      }
+    }
+  }
+}

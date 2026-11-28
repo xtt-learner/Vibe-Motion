@@ -1,0 +1,32 @@
+# Canonical Storyboard Schema Example (episodes/<id>/storyboard.yaml)
+episode_id: "001_3dgs"
+title: "三维高斯泼溅：用发光椭球重构三维世界"
+subtitle: "3D Gaussian Splatting (Kerbl et al., SIGGRAPH 2023)"
+fps: 30
+width: 1920
+height: 1080
+intro:
+  enabled: true
+  duration_sec: 2.2
+  badge: "PAPER VIDEO STUDIO · 论文可视化"
+  headline: "3D Gaussian Splatting"
+  subheadline: "实时辐射场渲染的几何密码"
+outro:
+  enabled: true
+  duration_sec: 2.3
+  takeaway: "成千上万个可微三维高斯椭球，让实时照片级三维重建成为现实"
+  citation: "Kerbl et al., 3D Gaussian Splatting for Real-Time Radiance Field Rendering, SIGGRAPH 2023"
+shots:
+  - shot_id: "s01"
+    chapter: "01 空间基准"
+    engine: "manim"
+    scene_name: "Shot01AxesAndFormula"
+    script_path: "manim/s01_scene.py"
+    duration_sec: 4.8
+    narration: "想要在计算机里重建真实三维世界，我们先建立一个三维空间坐标系。"
+    claim_ids: ["C01"]
+    visual_goal: "Construct 3D XYZ coordinate axes with dark cosmos grid and introduce spatial vector x."
+    camera: "Phi 65 deg, Theta -45 deg smooth ambient rotation"
+    formula_latex: "G(x) = \\exp\\left(-\\frac{1}{2}(x-\\mu)^T \\Sigma^{-1} (x-\\mu)\\right)"
+    callout_label: "三维空间坐标 x ∈ ℝ³"
+    sfx_cue: "whoosh_soft"

@@ -1,0 +1,62 @@
+episode_id: 001_3dgs
+paper_title: 3D Gaussian Splatting for Real-Time Radiance Field Rendering
+unverified_items:
+  - "[UNVERIFIED] Exact single fixed Gaussian count across all benchmark scenes (Table 1 reports aggregate memory of 411-734 MB for 30K models rather than a single constant primitive count across every scene)."
+  - "[UNVERIFIED] Frame-rate benchmarks on consumer mid-range or laptop GPUs (all official Table 1 FPS numbers were measured on an NVIDIA RTX A6000 GPU)."
+unresolved_contradictions: []
+claims:
+  - claim_id: C01
+    statement: >-
+      Continuous Neural Radiance Fields such as Mip-NeRF360 rely on costly stochastic volumetric ray-marching with hundreds of MLP evaluations along each pixel ray, requiring roughly 48 hours of training and rendering at only 0.06-0.14 FPS at 1080p-class resolution, whereas accelerated grid/hash methods (Plenoxels, Instant-NGP) sacrifice unbounded reconstruction quality and still fall short of 30+ FPS 1080p rendering.
+    source_locator: "Sec. 1 (Introduction); Sec. 2.2 (Eq. 1-2); Sec. 7.2 (Table 1)"
+    verified: true
+    notes: "Establishes the prior ray-marching speed vs. quality bottleneck motivating 3D Gaussian Splatting."
+
+  - claim_id: C02
+    statement: >-
+      3D Gaussian Splatting models a 3D scene explicitly without neural networks using an unstructured set of anisotropic 3D Gaussians in 3D world coordinates, where each primitive is centered at a 3D mean (position) vector mu in R^3 with spatial density G(x) = exp(-1/2 (x - mu)^T Sigma^-1 (x - mu)).
+    source_locator: "Sec. 3 (Overview); Sec. 4 (Differentiable 3D Gaussian Splatting, Eq. 4)"
+    verified: true
+    notes: "Note: Eq. 4 in the paper writes x in mean-centered coordinates after defining mean mu; (x - mu) is the exact world-coordinate form."
+
+  - claim_id: C03
+    statement: >-
+      To guarantee that the 3D covariance matrix Sigma in R^(3x3) remains symmetric positive semi-definite throughout gradient-based optimization, 3DGS factors it identically to an anisotropic 3D ellipsoid as Sigma = R S S^T R^T, parameterized by a 3D scaling vector s in R^3 (diagonal scaling matrix S) and a unit quaternion q in R^4 (orthogonal 3D rotation matrix R).
+    source_locator: "Sec. 4 (Differentiable 3D Gaussian Splatting, Eq. 6); Sec. 5.1 (Optimization)"
+    verified: true
+    notes: "Directly underpins geometric visualization of 3D position, anisotropic scaling, and 3D rotation of a Gaussian ellipsoid."
+
+  - claim_id: C04
+    statement: >-
+      Each 3D Gaussian carries a learned scalar opacity alpha in [0, 1] (constrained via a sigmoid activation) that controls transparency and Spherical Harmonics (SH) coefficients (up to degree 3, 48 floats across RGB) that represent directional, view-dependent color c without MLP queries.
+    source_locator: "Sec. 3 (Overview); Sec. 4 (Differentiable 3D Gaussian Splatting); Sec. 5.1 (Optimization)"
+    verified: true
+    notes: "Covers opacity/transparency control and view-dependent appearance per Gaussian."
+
+  - claim_id: C05
+    statement: >-
+      To project 3D Gaussians onto the 2D camera image plane for rendering, 3DGS applies the EWA splatting formulation (Zwicker et al., 2001) Sigma' = J W Sigma W^T J^T, using the viewing transformation W and the Jacobian J of the affine approximation of projective transformation, and drops the third row and column of Sigma' to obtain the 2D screen-space splat covariance.
+    source_locator: "Sec. 4 (Differentiable 3D Gaussian Splatting, Eq. 5)"
+    verified: true
+    notes: "Bridges 3D world-space Gaussian ellipsoids and 2D screen-space alpha-blended splats."
+
+  - claim_id: C06
+    statement: >-
+      Initialized from the sparse 3D point cloud produced by Structure-from-Motion (SfM) camera calibration and trained with L = (1 - lambda) L_1 + lambda L_D-SSIM (lambda = 0.2), 3DGS interleaves optimization with adaptive density control every 100 iterations—cloning small Gaussians in under-reconstructed areas, splitting large Gaussians (scale divided by 1.6) in over-reconstructed areas, and pruning transparent outliers (alpha < epsilon_alpha)—to populate a detailed 3D scene.
+    source_locator: "Sec. 3 (Overview); Sec. 5.1 (Eq. 7); Sec. 5.2 (Adaptive Control of Gaussians, Fig. 4)"
+    verified: true
+    notes: "Grounds how a sparse set of initial Gaussians replicates and adapts to form a complete 3D scene."
+
+  - claim_id: C07
+    statement: >-
+      A visibility-aware GPU rasterizer divides the screen into 16x16 pixel tiles, culls Gaussians to the 99% confidence view frustum, performs a single global GPU Radix Sort by tile ID and depth, and executes parallel front-to-back alpha-blending C = sum_{i in N} c_i alpha_i prod_{j=1}^{i-1} (1 - alpha_j) with early stopping upon transmittance saturation.
+    source_locator: "Sec. 2.2 (Eq. 3); Sec. 4; Sec. 6 (Fast Differentiable Rasterizer for Gaussians)"
+    verified: true
+    notes: "Explains the core systems mechanism enabling real-time differentiable rendering without per-pixel sorting."
+
+  - claim_id: C08
+    statement: >-
+      Evaluated on an NVIDIA RTX A6000 GPU across Mip-NeRF360, Tanks & Temples, and Deep Blending, 3DGS-30K achieves real-time 1080p-class rendering at 134 FPS (41m33s training, 27.21 dB PSNR, 0.815 SSIM, 0.214 LPIPS) on Mip-NeRF360, 154 FPS (23.14 dB PSNR, 0.841 SSIM) on Tanks & Temples, and 137 FPS (29.41 dB PSNR, 0.903 SSIM) on Deep Blending, matching or surpassing Mip-NeRF360 quality at >100 FPS.
+    source_locator: "Sec. 1 (Introduction); Sec. 7.2 (Results and Evaluation, Table 1)"
+    verified: true
+    notes: "Provides exact benchmark metrics and hardware attribution for quantitative comparisons."

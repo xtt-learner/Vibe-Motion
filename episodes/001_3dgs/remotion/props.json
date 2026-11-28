@@ -1,0 +1,117 @@
+{
+  "episodeId": "001_3dgs",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 850,
+  "intro": {
+    "enabled": true,
+    "durationInFrames": 42,
+    "badge": "PAPER VIDEO STUDIO · 论文可视化",
+    "headline": "3D Gaussian Splatting",
+    "subheadline": "From 3D Ellipsoids to Real-Time Scenes · 从高斯椭球到实时三维场景"
+  },
+  "shots": [
+    {
+      "shotId": "s01",
+      "chapter": "01 3D Coordinates · 三维坐标",
+      "engine": "manim",
+      "videoSrc": "episodes/001_3dgs/s01.mp4",
+      "startFrame": 42,
+      "durationInFrames": 144,
+      "subtitle": "First, we set up a 3D coordinate system in space.",
+      "subtitleZh": "首先，我们在空间中建立一个三维坐标系。",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 143,
+          "text": "First, we set up a 3D coordinate system in space.",
+          "textZh": "首先，我们在空间中建立一个三维坐标系。"
+        }
+      ],
+      "calloutLabel": "World Space ℝ³ · 世界坐标"
+    },
+    {
+      "shotId": "s02",
+      "chapter": "02 3D Gaussian · 高斯椭球",
+      "engine": "blender",
+      "videoSrc": "episodes/001_3dgs/s02.mp4",
+      "startFrame": 186,
+      "durationInFrames": 158,
+      "subtitle": "At the origin, a soft glowing 3D Gaussian ellipsoid appears.",
+      "subtitleZh": "在原点处，浮现出一个柔和发光的三维高斯椭球。",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 157,
+          "text": "At the origin, a soft glowing 3D Gaussian ellipsoid appears.",
+          "textZh": "在原点处，浮现出一个柔和发光的三维高斯椭球。"
+        }
+      ],
+      "calloutLabel": "3D Gaussian Kernel G(x)"
+    },
+    {
+      "shotId": "s03",
+      "chapter": "03 Parameters · 核心参数",
+      "engine": "manim",
+      "videoSrc": "episodes/001_3dgs/s03.mp4",
+      "startFrame": 344,
+      "durationInFrames": 159,
+      "subtitle": "We control its position, 3D scale, rotation, and opacity.",
+      "subtitleZh": "我们可以调节它的位置、三轴尺度、旋转姿态与透明度。",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 158,
+          "text": "We control its position, 3D scale, rotation, and opacity.",
+          "textZh": "我们可以调节它的位置、三轴尺度、旋转姿态与透明度。"
+        }
+      ],
+      "calloutLabel": "Covariance Σ = RSSᵀRᵀ"
+    },
+    {
+      "shotId": "s04",
+      "chapter": "04 Replication · 多高斯复制",
+      "engine": "blender",
+      "videoSrc": "episodes/001_3dgs/s04.mp4",
+      "startFrame": 503,
+      "durationInFrames": 157,
+      "subtitle": "Next, hundreds of shaped Gaussians replicate across space.",
+      "subtitleZh": "接着，成百上千个不同形态的高斯在空间中复制展开。",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 156,
+          "text": "Next, hundreds of shaped Gaussians replicate across space.",
+          "textZh": "接着，成百上千个不同形态的高斯在空间中复制展开。"
+        }
+      ],
+      "calloutLabel": "Adaptive Density · 自适应克隆"
+    },
+    {
+      "shotId": "s05",
+      "chapter": "05 3D Scene · 三维场景重建",
+      "engine": "blender",
+      "videoSrc": "episodes/001_3dgs/s05.mp4",
+      "startFrame": 660,
+      "durationInFrames": 145,
+      "subtitle": "Together, they reconstruct a continuous three-dimensional scene.",
+      "subtitleZh": "它们共同拼绘出立体而连续的三维场景。",
+      "cues": [
+        {
+          "startOffsetFrame": 3,
+          "endOffsetFrame": 145,
+          "text": "Together, they reconstruct a continuous three-dimensional scene.",
+          "textZh": "它们共同拼绘出立体而连续的三维场景。"
+        }
+      ],
+      "calloutLabel": "Real-Time 3D Scene · 实时重建"
+    }
+  ],
+  "outro": {
+    "enabled": true,
+    "durationInFrames": 45,
+    "takeaway": "Position μ · Scale S · Rotation R · Opacity α — Real-Time 3D Radiance Fields (实时三维辐射场重建)",
+    "citation": "Kerbl et al., 3D Gaussian Splatting for Real-Time Radiance Field Rendering, SIGGRAPH 2023"
+  }
+}

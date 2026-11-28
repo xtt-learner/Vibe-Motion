@@ -1,0 +1,24 @@
+{
+  "query": "2308.04079",
+  "arxiv_id": "2308.04079",
+  "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+  "authors": [
+    "Bernhard Kerbl",
+    "Georgios Kopanas",
+    "Thomas Leimkühler",
+    "George Drettakis"
+  ],
+  "institutions": [
+    "Inria",
+    "Université Côte d'Azur",
+    "Max Planck Institute for Informatics"
+  ],
+  "venue": "ACM Transactions on Graphics (SIGGRAPH 2023), Vol. 42, No. 4, Article 139",
+  "year": 2023,
+  "doi": "10.1145/3592433",
+  "abs_url": "https://arxiv.org/abs/2308.04079",
+  "pdf_url": "https://arxiv.org/pdf/2308.04079.pdf",
+  "project_url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+  "code_url": "https://github.com/graphdeco-inria/gaussian-splatting",
+  "note": "Verified via primary paper bibliography and official GraphDeco-Inria releases (sandbox blocks direct urllib socket fetch)."
+}

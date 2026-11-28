@@ -1,0 +1,87 @@
+{
+  "episode_id": "001_3dgs",
+  "final_mp4": "E:\\vibe-motion\\episodes\\001_3dgs\\output\\001_3dgs_final.mp4",
+  "file_size_mb": 11.67,
+  "video": {
+    "codec": "h264",
+    "pix_fmt": "yuvj420p",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "duration_sec": 28.334
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "peak_dbfs": -1.5,
+    "rms_dbfs": -19.75,
+    "clipped_samples": 0,
+    "has_clipping": false,
+    "integrated_lufs": -16.0,
+    "true_peak_dbfs": -1.5
+  },
+  "contact_sheet": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\contact_sheet.png",
+  "extracted_frames": [
+    {
+      "label": "00_intro",
+      "timestamp_sec": 0.7,
+      "path": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\frames\\00_intro.png",
+      "mean_rgb_intensity": 31.46,
+      "is_blank_or_black": false
+    },
+    {
+      "label": "shot_s01",
+      "timestamp_sec": 4.04,
+      "path": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\frames\\shot_s01.png",
+      "mean_rgb_intensity": 19.44,
+      "is_blank_or_black": false
+    },
+    {
+      "label": "shot_s02",
+      "timestamp_sec": 9.1,
+      "path": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\frames\\shot_s02.png",
+      "mean_rgb_intensity": 63.89,
+      "is_blank_or_black": false
+    },
+    {
+      "label": "shot_s03",
+      "timestamp_sec": 14.38,
+      "path": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\frames\\shot_s03.png",
+      "mean_rgb_intensity": 23.16,
+      "is_blank_or_black": false
+    },
+    {
+      "label": "shot_s04",
+      "timestamp_sec": 19.65,
+      "path": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\frames\\shot_s04.png",
+      "mean_rgb_intensity": 44.94,
+      "is_blank_or_black": false
+    },
+    {
+      "label": "shot_s05",
+      "timestamp_sec": 24.66,
+      "path": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\frames\\shot_s05.png",
+      "mean_rgb_intensity": 67.22,
+      "is_blank_or_black": false
+    },
+    {
+      "label": "99_outro",
+      "timestamp_sec": 27.58,
+      "path": "E:\\vibe-motion\\episodes\\001_3dgs\\preview\\frames\\99_outro.png",
+      "mean_rgb_intensity": 23.73,
+      "is_blank_or_black": false
+    }
+  ],
+  "checks": {
+    "resolution_1920x1080": true,
+    "fps_30": true,
+    "video_codec_h264": true,
+    "audio_codec_aac": true,
+    "duration_in_target_window": true,
+    "no_audio_clipping": true,
+    "no_black_frames": true,
+    "subtitles_present": true
+  },
+  "technical_pass": true
+}
