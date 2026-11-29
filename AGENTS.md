@@ -46,3 +46,11 @@ PaperVideoStudio 是一个面向大众的 **计算机科学论文可视化讲解
   3. 论文原始资料存在无法自行消解的关键科学矛盾。
   4. 需要将视频发布或上传到外部平台。
 - 若未配置付费外部服务，允许使用明确标注来源的本地免费/离线/授权测试素材，但必须在 `production_log.md` 与 `quality_report.md` 中诚实标注，严禁伪称已调用真实付费外部 API。
+
+## 5. Blender 4.4 CG 管线（所有 Blender 任务必读）
+
+- **发现与路由**：开始任何 Blender 建模、运镜或渲染工作前，必须阅读 [Blender CG 管线规则](.agents/rules/blender-cg-pipeline.md) 和 [使用说明](docs/blender-cg.md)。新建电影级 CG、宏大场景、程序化环境时，使用 [produce-blender-cg 技能](.agents/skills/produce-blender-cg/SKILL.md)，优先复用 `studio/blender_cg/`。
+- **新场景标准**：新 CG 脚本导出 `build_scene(config)`，由 Stage 7 自动识别并调度，`python -m studio.cli blender-render` 仍可用于独立调试。遵循“模块化 Kitbash → Geometry Nodes 实例化 → 程序化 PBR → 体积光与 AgX → still 检查光影 → draft 检查运镜 → cg_final 序列帧成片”的顺序；基础设施验证采用最小场景，不自动扩展为复杂场景设计。
+- **硬件与成片**：Cycles 按 `OPTIX > CUDA > HIP > METAL > CPU` 探测并记录实际设备；使用 OIDN 与 AgX。CG 成片保留可恢复的 PNG 序列，经验证后封装为无声 H.264/yuv420p、CRF 16 镜头素材；正式节目仍遵守第 1 节的 1080p/30fps、音频与包装规范。4K/24fps 仅在用户指定时使用并显式适配。
+- **兼容与隔离**：已有自渲染脚本继续走兼容路径，原命令、参数与缓存保持原行为；不得自动迁移、覆盖或重渲 `001_3dgs`、`002_sushi_biography` 等既有 Episode。Stage 7 静态识别顶层 `build_scene(config)`，也支持 `blender_mode: cg|legacy` 显式指定。新 CG 默认依次执行三档预设；可用 `run-stage <id> --stage 7 --preset still|draft|cg_final|all` 或镜头 `blender_cg` 配方选择。最终镜头自动适配并发布至 `blender/renders/<shot_id>.mp4`，供现有下游合成读取。
+- **断点与依赖**：输出、日志和状态保留在当前 Episode；复用哈希未变的有效帧。外部本地资产与场景辅助脚本用 `--dependency` 声明，禁止混用不同哈希目录或并发运行同一渲染任务。创作期用单档入口先完成构图与运镜检查，再启动完整高采样成片渲染；自动三档调度的技术检查不代表美术审阅已通过。still/draft 只记为 `preview_ready`，不得推进至正式合成；只有全部最终镜头经验证才完成 Stage 7。

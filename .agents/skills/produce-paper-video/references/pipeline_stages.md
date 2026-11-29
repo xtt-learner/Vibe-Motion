@@ -16,3 +16,7 @@
 | 12 | Independent Quality Review | `independent-reviewer` | `<id>_final.mp4`, all episode docs | `reports/qa_metrics.json`, `preview/frames/*.png`, `quality_report.md` |
 | 13 | Automatic Fix & Re-render | `producer-agent` | `quality_report.md` | Updated shot/mix + refreshed `quality_report.md` |
 | 14 | Final Delivery | `producer-agent` | Verified `PASS` report & MP4 | `reports/delivery_manifest.json`, finalized `production_log.md` |
+
+## Stage 7 CG extension
+
+Stage 7 keeps standalone scripts on their original contract and automatically routes detected CG builders through still → draft → cg_final (or the selected preset). CG jobs retain `blender/renders/<script>/<preset>/<hash>/frames/frame_####.png` plus native `render.mp4` (or selected still PNGs). Validated finals are automatically adapted and published at the table's `blender/renders/<shot_id>.mp4` path. Follow [the Blender CG rules](../../../rules/blender-cg-pipeline.md) and [produce-blender-cg](../../produce-blender-cg/SKILL.md). The published alias is checked at 1080p/30fps with an exact duration-derived frame count and recorded in shot state. Still/draft remain `preview_ready`, block Stage 10 and stop pipeline progression; standalone debug success alone does not satisfy the Stage 7 completion gate.

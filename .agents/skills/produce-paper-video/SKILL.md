@@ -39,7 +39,8 @@ See [pipeline_stages.md](./references/pipeline_stages.md) for exact stage I/O co
 
 ### Phase C: Animation & Audio Production (Stages 6–9)
 6. **Stage 6 (`Manim Animation`) & Stage 7 (`Blender Animation`)**:
-   - Delegate authoring of `manim/<shot_id>_scene.py` and `blender/<shot_id>_blender.py` to `animation-director` (or author directly via `manim-animation` and `blender-animation` skills), then execute:
+   - Before Blender authoring, read [the CG pipeline rules](../../rules/blender-cg-pipeline.md). New cinematic/procedural CG shots follow [produce-blender-cg](../produce-blender-cg/SKILL.md) and automatic Stage 7 routing: `build_scene(config)` → still → draft → cg_final, with resumable PNGs and validated standard shot publication. Authoring can inspect each preset with `run-stage <id> --stage 7 --preset still|draft|cg_final`; a preview sets `preview_ready` and blocks compositing. `run-pipeline` stops at preview-only recipes. Only all ready final assets complete Stage 7; standalone `blender-render` remains available for debugging.
+   - For Manim and existing standalone Blender scripts, delegate authoring of `manim/<shot_id>_scene.py` and `blender/<shot_id>_blender.py` to `animation-director` (or author directly via `manim-animation` and `blender-animation` skills), then execute:
      - `.\.venv\Scripts\python.exe -m studio.cli run-stage <episode_id> --stage 6`
      - `.\.venv\Scripts\python.exe -m studio.cli run-stage <episode_id> --stage 7` (use `BypassSandbox: true` on Windows if Blender GPU init hits `0xC0000022`).
 7. **Stage 8 (`Voice Generation`) & Stage 9 (`Background Music & SFX`)**:

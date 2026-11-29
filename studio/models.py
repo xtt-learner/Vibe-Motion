@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from typing import Any, Literal
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class PaperSourceSpec(BaseModel):
@@ -74,6 +74,26 @@ class OutroSpec(BaseModel):
     citation: str
 
 
+class BlenderCGSpec(BaseModel):
+    """Optional Stage 7 CG recipe; old storyboards need no new fields."""
+    model_config = ConfigDict(extra="forbid")
+    preset: Literal["all", "still", "draft", "cg_final"] = "all"
+    overrides: dict[Literal["still", "draft", "cg_final"], dict[str, Any]] = Field(default_factory=dict)
+    dependencies: list[str] = Field(default_factory=list)
+
+    @field_validator("overrides")
+    @classmethod
+    def validate_overrides(cls, values):
+        from studio.cg_config import resolve_cg_config
+        for preset, settings in values.items():
+            if "frame_count" in settings:
+                raise ValueError("Stage 7 derives frame_count from shot duration and fps")
+            if preset != "still" and "frames" in settings:
+                raise ValueError("frames selects still PNGs only")
+            resolve_cg_config(preset, settings, use_environment=False)
+        return values
+
+
 class ShotSpec(BaseModel):
     shot_id: str
     chapter: str
@@ -89,11 +109,17 @@ class ShotSpec(BaseModel):
     formula_latex: str = ""
     callout_label: str = ""
     sfx_cue: str = ""
+    blender_mode: Literal["auto", "legacy", "cg"] = "auto"
+    blender_cg: BlenderCGSpec | None = None
 
     @model_validator(mode="after")
     def check_manim_scene_name(self) -> "ShotSpec":
         if self.engine == "manim" and not self.scene_name:
             raise ValueError(f"Shot {self.shot_id} uses engine='manim' and requires scene_name.")
+        if self.engine != "blender" and (self.blender_cg is not None or self.blender_mode != "auto"):
+            raise ValueError("Blender CG settings require engine='blender'")
+        if self.blender_mode == "legacy" and self.blender_cg is not None:
+            raise ValueError("blender_cg conflicts with blender_mode='legacy'")
         return self
 
 

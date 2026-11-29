@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.cache/
 
 # Node / Remotion dependencies & staged public renders
 remotion/node_modules/
@@ -20,3 +21,17 @@ remotion/public/episodes/
 media/
 *.blend1
 *.log.tmp
+
+# Generated CG smoke-test media and machine-specific runtime evidence
+/episodes/003_cg_pipeline_smoke/blender/renders/
+/episodes/003_cg_pipeline_smoke/reports/
+/episodes/003_cg_pipeline_smoke/state.json
+/episodes/003_cg_pipeline_smoke/production_log.md
+/episodes/003_cg_pipeline_smoke/quality_report.md
+/episodes/004_stage7_cg_smoke/blender/renders/
+/episodes/004_stage7_cg_smoke/preview/
+/episodes/004_stage7_cg_smoke/reports/
+/episodes/004_stage7_cg_smoke/state.json
+/episodes/004_stage7_cg_smoke/storyboard/asset_plan.json
+/episodes/004_stage7_cg_smoke/production_log.md
+/episodes/004_stage7_cg_smoke/quality_report.md

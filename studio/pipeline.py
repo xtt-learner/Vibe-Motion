@@ -54,7 +54,10 @@ def execute_stage(
     stage_num: int,
     force: bool = False,
     cfg: StudioConfig | None = None,
+    blender_preset: str | None = None,
 ) -> dict:
+    if blender_preset is not None and stage_num != 7:
+        raise ValueError("Blender presets apply only to Stage 7")
     cfg = cfg or get_config()
     ep = EpisodeWorkspace(episode_id, cfg=cfg)
     ep.ensure_dirs()
@@ -84,7 +87,8 @@ def execute_stage(
         elif stage_num == 6:
             res = run_manim_stage(ep, force=force)
         elif stage_num == 7:
-            res = run_blender_stage(ep, force=force)
+            res = (run_blender_stage(ep, force=force, preset=blender_preset) if blender_preset is not None
+                   else run_blender_stage(ep, force=force))
         elif stage_num == 8:
             res = run_voice_stage(ep, force=force, cfg=cfg)
         elif stage_num == 9:
@@ -129,14 +133,19 @@ def execute_stage(
         else:
             raise ValueError(f"Invalid stage number: {stage_num} (expected 1..14)")
 
-        ep.mark_stage(stage_num, "completed", details={"summary": "ok"})
+        if stage_num == 7 and "ready_for_compositing" in res:
+            status = "completed" if res["ready_for_compositing"] else "preview_ready"
+            ep.mark_stage(stage_num, status, details={"blender": res})
+        else:
+            ep.mark_stage(stage_num, "completed", details={"summary": "ok"})
         return res
     except Exception as exc:
         ep.mark_stage(stage_num, "failed", details={"error": str(exc)})
         raise
 
 
-def rerender_single_shot(episode_id: str, shot_id: str, cfg: StudioConfig | None = None) -> dict:
+def rerender_single_shot(episode_id: str, shot_id: str, cfg: StudioConfig | None = None,
+                         blender_preset: str | None = None) -> dict:
     """Re-render a single Manim or Blender shot without touching other completed shots."""
     cfg = cfg or get_config()
     ep = EpisodeWorkspace(episode_id, cfg=cfg)
@@ -144,7 +153,25 @@ def rerender_single_shot(episode_id: str, shot_id: str, cfg: StudioConfig | None
     shot = next((s for s in sb.shots if s.shot_id == shot_id), None)
     if not shot:
         raise ValueError(f"Shot '{shot_id}' not found in {ep.storyboard_path}")
+    from studio.blender_stage import is_cg_shot
+    cg = shot.engine == "blender" and is_cg_shot(ep, shot)
+    if blender_preset is not None and not cg:
+        raise ValueError("Preset selection requires a Blender CG shot")
+    if cg and (sb.width, sb.height, sb.fps) != (1920, 1080, 30):
+        raise ValueError("Stage 7 CG episode output requires a 1920x1080/30fps storyboard")
     ep.append_log("SINGLE-SHOT-RERENDER", f"Re-rendering shot `{shot_id}` ({shot.engine})...")
     if shot.engine == "manim":
         return render_manim_shot(ep, shot, force=True, cfg=cfg)
+    if cg:
+        try:
+            result = render_blender_shot(ep, shot, force=True, cfg=cfg, stage_preset=blender_preset)
+            if not result["ready_for_compositing"]:
+                ep.mark_stage(7, "preview_ready", details={"shot_id": shot_id, "blender": result})
+            else:
+                from studio.blender_stage import reconcile_blender_stage
+                reconcile_blender_stage(ep, sb)
+            return result
+        except Exception as exc:
+            ep.mark_stage(7, "failed", details={"shot_id": shot_id, "error": str(exc)})
+            raise
     return render_blender_shot(ep, shot, force=True, cfg=cfg)

@@ -1,0 +1,37 @@
+episode_id: 004_stage7_cg_smoke
+title: Stage 7 cube test
+fps: 30
+width: 1920
+height: 1080
+intro:
+  enabled: false
+  headline: test
+  subheadline: test
+outro:
+  enabled: false
+  takeaway: test
+  citation: 'N/A: infrastructure fixture'
+shots:
+- shot_id: s01
+  chapter: test
+  engine: blender
+  duration_sec: 1.1
+  script_path: blender/cube.py
+  narration: Local infrastructure validation.
+  visual_goal: single cube
+  blender_cg:
+    dependencies:
+    - blender/cube.json
+    overrides:
+      still:
+        samples: 1
+        frames:
+        - 1
+      draft:
+        samples: 1
+      cg_final:
+        samples: 1
+        resolution:
+        - 1280
+        - 720
+        fps: 24

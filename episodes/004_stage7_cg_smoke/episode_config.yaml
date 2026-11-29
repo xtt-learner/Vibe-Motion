@@ -1,0 +1,29 @@
+episode_id: 004_stage7_cg_smoke
+paper:
+  title: Stage 7 CG scheduling infrastructure validation
+  query_or_url: ''
+  arxiv_id: ''
+  authors: []
+  venue: ''
+  year: null
+  project_url: ''
+  code_url: ''
+video:
+  language: en-US
+  subtitle_mode: bilingual_en_zh
+  composition_id: PaperEpisode
+  bgm_enabled: true
+  sfx_enabled: true
+  tts_provider: ''
+  tts_voice: ''
+  tts_rate: +0%
+  tts_fallback_voice: ''
+  min_duration_sec: 1.1
+  max_duration_sec: 1.1
+  width: 1920
+  height: 1080
+  fps: 30
+  aspect_ratio: '16:9'
+  mode: short_test
+user_requirements: ''
+created_at: '2026-11-29T07:18:08.011931+00:00'

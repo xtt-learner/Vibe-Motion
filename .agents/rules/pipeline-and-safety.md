@@ -13,3 +13,4 @@ trigger: always_on
 4. **Mandatory Pause Conditions**:
    - Pause and ask the user before: (a) incurring any unapproved paid API charge (`ALLOW_PAID_APIS` defaults to `false`), (b) requiring external login/OAuth, (c) proceeding past unresolved core scientific contradictions in the paper, or (d) publishing/uploading to external platforms.
    - Any automatic fix in Stage 13 must re-run Stage 12 verification checks before Stage 14 delivery.
+5. **Blender CG Routing**: Before Blender work, read [blender-cg-pipeline.md](blender-cg-pipeline.md). Stage 7 automatically detects new CG builders, schedules presets, resumes hashed PNG checkpoints and publishes validated final shot aliases for downstream compositing. Existing self-rendering scripts retain their original entry points and caches. Still/draft results remain preview_ready and block Stage 10; only final-asset readiness completes Stage 7. Standalone CG debug renders do not mark an entire pipeline stage complete.

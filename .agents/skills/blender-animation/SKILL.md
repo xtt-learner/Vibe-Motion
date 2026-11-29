@@ -10,7 +10,14 @@ description: >-
 
 Authors deterministic `bpy` Python scripts in `episodes/<episode_id>/blender/` and renders headless 3D shot MP4s into `episodes/<episode_id>/blender/renders/<shot_id>.mp4`.
 
-## Inputs & Outputs
+## Rendering route (read before authoring)
+
+Read [the Blender CG rules](../../rules/blender-cg-pipeline.md) and [CG usage guide](../../../docs/blender-cg.md).
+
+- For **new cinematic/procedural CG scenes**, follow [produce-blender-cg](../produce-blender-cg/SKILL.md): export `build_scene(config)`, reuse `studio/blender_cg/`, then use Stage 7 automatic scheduling or single-preset authoring runs (`run-stage <id> --stage 7 --preset still|draft|cg_final`) for `still` → `draft` → `cg_final`. The standalone `blender-render` command remains available. The runner controls Cycles GPU/CPU selection, AgX, OIDN, resumable PNGs and local encoding. Keep the hashed CG outputs; Stage 7 automatically publishes the final 1080p/30fps `<shot_id>.mp4` for downstream compositing. Previews remain incomplete stage work.
+- For **existing standalone self-rendering scripts**, follow the compatibility steps below. These scripts retain the original `--output`, `--frames`, `--fps` contract. Stage 7 detects builders separately without importing them; `blender_mode: legacy` can explicitly preserve a self-rendering script that also has a helper named `build_scene`. Do not apply presets or rewrite cached scientific scenes merely because the CG pipeline is available.
+
+## Inputs & Outputs (existing standalone scripts)
 
 - **Inputs**:
   - `episodes/<episode_id>/storyboard.yaml` (all shots with `engine: blender`)
@@ -19,10 +26,10 @@ Authors deterministic `bpy` Python scripts in `episodes/<episode_id>/blender/` a
   - `episodes/<episode_id>/blender/<shot_id>_blender.py` (standalone headless `bpy` script)
   - `episodes/<episode_id>/blender/renders/<shot_id>.mp4` (1920×1080, 30 FPS, H.264 MP4)
 
-## Execution Steps
+## Execution Steps (existing standalone scripts)
 
 1. **Reset & Configure Studio 3D Stage**:
-   - Always invoke Blender with `--background --factory-startup --python <script> -- --output <mp4_path> --frames <N>`.
+   - For this compatibility path, invoke Blender with `--background --factory-startup --python <script> -- --output <mp4_path> --frames <N>`.
    - Reference [blender_studio_rig.py](./references/blender_studio_rig.py) to set world background to linear RGB matching `#0B0F19`, configure `BLENDER_EEVEE_NEXT` (Blender 4.2+) or `BLENDER_EEVEE` with bloom/glare compositing, `1920x1080` at `30` FPS, and `FFMPEG` (`H264`) output.
 2. **Model Scientific 3D Primitives**:
    - **3D Coordinate Grid & Axes**: Thin emissive cylinders/cones in `#FB7185` (X), `#34D399` (Y), `#38BDF8` (Z) plus subtle floor grid `#1E293B`.

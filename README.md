@@ -1,5 +1,7 @@
 # PaperVideoStudio
 
+Blender 4.4 CG 管线已接入 Stage 7：自动识别 `build_scene(config)`，依次调度 `still` / `draft` / `cg_final`，支持 PNG 断点续渲并自动发布下游镜头素材；仍保留独立的 `blender-render` / `blender-probe` 入口。参见 [CG 使用说明](docs/blender-cg.md)；旧 Episode 的 stage/shot 命令保持原行为。
+
 **Autonomous AI Research Paper Video Production Studio** — 面向大众的计算机科学论文可视化讲解视频自动化生产系统。
 
 本工作空间以 **Google Antigravity** 作为总调度器（Master Orchestrator），采用 **Agent-first** 架构（Rules + Agent Skills + Custom Subagents + 确定性渲染引擎），严禁使用 AI 文生视频充当主体画面，联合 **Manim + Blender + Remotion + FFmpeg** 实现从论文检索到最终 `1920×1080 @ 30fps` **英文旁白配音 + 上英下中双语字幕** 成片的全流程自动化交付。
