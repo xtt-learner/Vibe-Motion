@@ -1,46 +1,52 @@
 ---
 name: produce-blender-cg
-description: Use when building procedural megastructures, cinematic Blender 4.4 scenes, kitbash cities, volumetric environments or Cycles CG shots in PaperVideoStudio.
+description: Use when designing, rendering, critiquing or improving Blender 4.4 cinematic CG, procedural environments, kitbash cities or Cycles stills, including feedback that an image looks ugly, artificial, flat, repetitive or off-brief (画面丑、塑料感、缺乏压迫感、静帧精修).
 ---
 
 # Produce Blender CG
 
-Read `AGENTS.md`, `.agents/rules/`, and `docs/blender-cg.md`. This is the CG shot workflow, not a replacement for the 14-stage episode pipeline. Follow research and fact-check gates before making scientific claims.
+Read `AGENTS.md`, the [CG rules](../../rules/blender-cg-pipeline.md) and [usage guide](../../../docs/blender-cg.md). Preserve the research gates for scientific claims, legacy scripts, episode boundaries and valid caches.
 
-## Required production order
+## Direct the shot
 
-1. **Episode and shot contract.** Keep scripts and generated files inside `episodes/<id>/`. Define subject, scale, silhouette, camera path, frame count and safe subtitle band before modeling. Preserve existing episode scripts and caches. Use Blender 4.4 and deterministic bpy/Geometry Nodes; no generative video.
-2. **Modular kitbash.** Build reusable hard-surface parts using `studio.blender_cg.geometry_helpers`. Apply scale, put the mesh base at local origin and use local Z up. Add bevels and weighted normals. Store shared licensed meshes in `assets/3d/`, with provenance; put shot-specific assets in the episode.
-3. **Geometry Nodes instancing.** Keep kitbash source collections unlinked from the scene. Use `scatter_collection_with_geonodes` with explicit density, scale range and deterministic seed. Keep instances unrealized for memory efficiency; use authored hero structures for focal composition. The default helper is for upright city modules; design slope alignment separately if needed.
-4. **Procedural PBR.** Use `make_weathered_stone`, `make_worn_metal`, `make_wet_ground` and `make_procedural_windows`. Supply linear RGB(A) colors. Make roughness, scale and edge highlights legible; Pointiness edge wear requires Cycles and detailed geometry. Use Object/Generated coordinates rather than relying on manually authored UVs.
-5. **Atmosphere, light and AgX.** Use Nishita sky or a local licensed HDRI in `assets/hdri/`. Add bounded, low-density volume boxes and motivated key/rim lights. Use AgX Medium High Contrast and restrained glow/vignette. Keep the channel's deep blue-black environment and cyan/amber/violet accents; avoid flat white backgrounds and effects that obscure the subject.
-6. **Still acceptance FIRST.** Render selected composition/lighting checkpoints with `--preset still --frames 1,30,60`. Inspect actual PNGs for silhouette, scale, materials, highlight clipping, haze and subtitle-safe framing. Adjust the scene and repeat only changed jobs. Never promise seconds: GPU kernel compilation and volumes can be slow.
-7. **Draft motion acceptance SECOND.** Use `--preset draft --frame-count 60` for a 2-second 30fps preview. Use eased dolly/orbit, tracked focus and subtle seeded drift from `camera_rig`. Inspect the video for pacing, collisions, focus, flicker and motion continuity. EEVEE is a motion preview; verify final lighting in Cycles stills.
-8. **Final sequence LAST.** After still and draft acceptance, use `--preset cg_final`, normally 1080p/30fps with 128–256 samples, adaptive sampling, OIDN albedo/normal and motion blur. Use 4K/24fps only when requested; conform assets before channel packaging. Preserve `frames/frame_####.png` for crash recovery; FFmpeg assembles silent H.264/yuv420p CRF 16 only after every PNG validates.
+For cinematic work read [art direction and still review](references/art-direction.md) before planning or assessing frames. Skip look development for an infrastructure smoke test.
+
+- **Existing image or negative feedback.** Open the actual frame first. Describe the first read, locate the most damaging visible mismatch and protect what already works. For critique only, return a decision and a test. For a revision, compare the original to one controlled change at the same frame. Never silently expand a review into a render.
+- **New work.** Establish the event and what should read first and second at each beat. Preserve requested shot duration, close-up action, frame list, model checks and subtitle needs. If the staging is undecided, compare two different blocked compositions at the same decisive instant before refining detail. Two test images can cover those alternatives. Prioritize any explicit frame list.
+- **Acceptance.** Check small color, grayscale and native detail, using the [inspection helper](scripts/inspect_stills.py) when useful. Report the visual verdict separately from readiness. Include frame-specific evidence, protected detail, one next test and what would make it pass. Only describe views actually opened. A color image alone supports a color review. Phrase a grayscale or crop check as a proposed test until you see it. Missing visual evidence means unverified. A failed primary reading means revise. Stop at any user-specified phase or iteration limit.
+
+## Build and render within scope
+
+1. Use deterministic bpy or Geometry Nodes. Work in `episodes/<id>/`. Apply scale and keep Z up. Use bevels and weighted normals for appropriate hard surfaces. Keep key silhouettes and contact points individually controllable.
+2. For repeated forms use unlinked source collections and seeded unrealized instances. The shared `scatter_collection_with_geonodes` assumes upright modules. Design slope alignment and large-scale variation for the shot.
+3. Choose procedural PBR helpers for the actual material, with linear RGB(A), Object/Generated coordinates and sizes in scene units. Motivate key and rim lights from the environment. Use AgX Medium High Contrast. Check bounded haze, glare and vignette against the unobscured image. Document licensed assets under `assets/3d/` or `assets/hdri/`.
+4. **Still.** Pick frames at reveals, contacts and scale changes. Inspect the real PNGs, fix defects in the source and recheck affected views. Respect requested quality for acceptance. Record cheaper exploratory images as tests.
+5. **Draft, when requested or in scope.** Inspect actual playback for timing, collisions, focus, camera drift and flicker. Use `camera_rig` helpers where appropriate. Verify final lighting in Cycles if previewing in EEVEE.
+6. **Final, when in scope.** After visual checks use `cg_final`, normally 1080p/30fps with 128–256 samples, adaptive sampling, OIDN albedo/normal and motion blur. Keep PNG checkpoints. Use 4K or 24fps only on request.
 
 ## Stage 7 integration
 
-For `engine: blender`, Stage 7 statically detects a top-level `build_scene` and schedules all three presets by default. Use `blender_mode: cg` for a re-exported builder or `blender_mode: legacy` to preserve a standalone script. Optional `blender_cg` declares `preset: all|still|draft|cg_final`, `overrides` keyed by each preset and a `dependencies` list. See `docs/blender-cg.md` for the exact schema; frame count is derived from shot duration/source fps.
+For `engine: blender`, Stage 7 statically detects a top-level `build_scene` and schedules all three presets by default. Use `blender_mode: cg` for a re-exported builder or `blender_mode: legacy` to preserve a standalone script. Optional `blender_cg` declares `preset: all|still|draft|cg_final`, `overrides` keyed by each preset and a `dependencies` list. See `docs/blender-cg.md` for the exact schema. Frame count is derived from shot duration/source fps.
 
-Use `run-stage <id> --stage 7 --preset still`, then `draft`, then `cg_final` during visual authoring; omit `--preset` for automatic scheduling. Stage 7 validates and publishes the final as `blender/renders/<shot_id>.mp4` at 1080p/30fps while retaining the original frames/native MP4. Only final readiness completes the stage: previews set `preview_ready`, block Stage 10 and stop `run-pipeline`. A single-shot final rechecks all current Blender assets before clearing a prior preview status. Automatic technical checks do not claim artistic approval.
+For still-only work explicitly pass `run-stage <id> --stage 7 --preset still`. Omission follows the recipe and may run all passes. Stage 7 validates and publishes the final as `blender/renders/<shot_id>.mp4` at 1080p/30fps while retaining the original frames/native MP4. Only final readiness completes the stage: previews set `preview_ready`, block Stage 10 and stop `run-pipeline`. A single-shot final rechecks all current Blender assets before clearing a prior preview status. Automatic technical checks do not claim artistic approval.
 
-Stage 7 dependency paths are episode-relative except workspace-relative `assets/...`; pass them in the recipe. The standalone commands below instead accept workspace-relative/absolute scripts and repeatable `--dependency` flags, and do not publish a stage alias or complete the entire stage.
+Stage 7 dependency paths are episode-relative except workspace-relative `assets/...`; pass them in the recipe. The standalone commands below (choose only the authorized preset in the project environment) instead accept workspace-relative/absolute scripts and repeatable `--dependency` flags, and do not publish a stage alias or complete the entire stage.
 
 ## Scene and command contract
 
-Export `build_scene(config)`; build geometry, lighting, camera and optional compositor there. Do not parse legacy CLI arguments or call `bpy.ops.render.render` from the scene. The runner owns preset application and rendering; it injects the repository import path and passes a validated JSON job via `-- --cg-config <file>`.
+Export `build_scene(config)`; build geometry, lighting, camera and optional compositor there. Keep legacy CLI parsing and render calls out of the builder. The runner applies presets after construction, injects the repository import path and passes a validated JSON job via `-- --cg-config <file>`.
 
-```powershell
-.venv/Scripts/python.exe -m studio.cli blender-probe <id>
-.venv/Scripts/python.exe -m studio.cli blender-render <id> --script episodes/<id>/blender/<shot>.py --preset still --frames 1,30,60
-.venv/Scripts/python.exe -m studio.cli blender-render <id> --script episodes/<id>/blender/<shot>.py --preset draft --frame-count 60
-.venv/Scripts/python.exe -m studio.cli blender-render <id> --script episodes/<id>/blender/<shot>.py --preset cg_final --frame-count 60 --samples 128
+```sh
+python -m studio.cli blender-probe <id>
+python -m studio.cli blender-render <id> --script episodes/<id>/blender/<shot>.py --preset still --frames 1,30,60
+python -m studio.cli blender-render <id> --script episodes/<id>/blender/<shot>.py --preset draft --frame-count 60
+python -m studio.cli blender-render <id> --script episodes/<id>/blender/<shot>.py --preset cg_final --frame-count 60 --samples 128
 ```
 
-Pass repeatable `--dependency <path>` for each imported helper/mesh/HDRI outside `studio/blender_cg`; otherwise asset changes cannot invalidate the cache. Re-run the same command to resume; never mix different hash directories or run the same job concurrently. Use `--force` only when explicitly rerendering. `STUDIO_CG_CONFIG` is a JSON object, overridden by CLI options; neither it nor `STUDIO_CG_PRESET` changes legacy episode rendering.
+Pass repeatable `--dependency <path>` for each imported helper, mesh or HDRI outside `studio/blender_cg` to invalidate stale caches. Re-run the same command to resume; never mix different hash directories or run the same job concurrently. Use `--force` only when explicitly rerendering. `STUDIO_CG_CONFIG` is a JSON object, overridden by CLI options; neither it nor `STUDIO_CG_PRESET` changes legacy episode rendering.
 
 ## Evidence and safety
 
 - Record actual Blender version, GPU name/backend (OPTIX → CUDA → HIP → METAL → CPU), elapsed time and output paths. CPU fallback must be visible in logs. Preserve error logs and complete frames after failures.
-- Inspect final FFprobe results plus representative frames; do not claim a completed render from file existence alone. Keep `production_log.md`, `quality_report.md` and `state.json` honest. A silent shot is not a packaged episode.
+- For full renders inspect FFprobe results and representative frames before reporting completion. Keep `production_log.md`, `quality_report.md` and `state.json` honest. A silent shot is not a packaged episode.
 - All smoke media is local procedural content. Any downloaded asset needs a recorded license. No paid API, account login, unresolved scientific contradiction or external publishing without the explicit approval required by repository rules.
