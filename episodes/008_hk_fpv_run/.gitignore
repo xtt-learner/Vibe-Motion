@@ -1,0 +1,6 @@
+/blender/renders/
+/reports/
+/preview/
+/output/
+*.blend
+*.blend1
